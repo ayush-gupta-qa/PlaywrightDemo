@@ -3,9 +3,9 @@ export class Timesheetpage{
      readonly page:Page;
      readonly employeeName:Locator;
      readonly employeeView:Locator;
-
      readonly clickCreateTimesheet:Locator;
      readonly Clickontimeedit:Locator;
+     
      readonly projectInput:Locator;
      readonly projectDropdownOption:Locator;
      readonly activityDropdown:Locator;
@@ -52,9 +52,11 @@ export class Timesheetpage{
   }
   async ClickOnTimeEdit(){
     await this.Clickontimeedit.click();
-    await this.page.waitForLoadState('load');
+    //await this.page.waitForLoadState('load');
   }
-  async selectProject(searchText:string,exactProjectName:string){
+  async selectProject(searchText:string,exactProjectName:string,rowIndex: number){
+    const projectInput = this.projectInput.nth(rowIndex);
+    await this.projectInput.waitFor({ state: 'visible', timeout: 10000 });
     await this.projectInput.fill(searchText);
     await this.projectDropdownOption.first().waitFor({state:'visible'});
     await this.projectDropdownOption.filter({hasText:exactProjectName}).click();
