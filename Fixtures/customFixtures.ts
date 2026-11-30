@@ -6,11 +6,8 @@ import { Leave } from '../Pages/Leavepage';
 import { Leavepage1 } from '../Pages/Leavepage1';
 import { Timesheetpage } from '../Pages/Timesheetpage';
 import { Recruitmentpage } from '../Pages/Recruitmentpage';
-<<<<<<< HEAD
 import { Performancepage } from '../Pages/Performancepage';
-=======
 import { MyInfopage } from '../Pages/MyInfopage';
->>>>>>> bdb06dec6208e209604fe6d157b746476951bd88
 
 
 type MyFixtures = {
@@ -63,15 +60,12 @@ export const test = baseTest.extend<MyFixtures>({
   recruitmentpage:async({page},use)=>{
     await use(new Recruitmentpage(page));
   },
-<<<<<<< HEAD
   performancepage:async({page},use)=>{
     await use(new Performancepage(page));
-  }
-=======
+  },
   myinfopage:async({page},use)=>{
     await use(new MyInfopage(page));
   },
->>>>>>> bdb06dec6208e209604fe6d157b746476951bd88
 });
 
 export { expect };
