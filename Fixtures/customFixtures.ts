@@ -6,6 +6,7 @@ import { Leave } from '../Pages/Leavepage';
 import { Leavepage1 } from '../Pages/Leavepage1';
 import { Timesheetpage } from '../Pages/Timesheetpage';
 import { Recruitmentpage } from '../Pages/Recruitmentpage';
+import { Performancepage } from '../Pages/Performancepage';
 
 
 type MyFixtures = {
@@ -17,6 +18,7 @@ type MyFixtures = {
   timesheetpage:Timesheetpage;
   recruitmentpage:Recruitmentpage;
   dashboardInit: void;
+  performancepage: Performancepage;
 };
 
 export const test = baseTest.extend<MyFixtures>({
@@ -56,6 +58,9 @@ export const test = baseTest.extend<MyFixtures>({
   recruitmentpage:async({page},use)=>{
     await use(new Recruitmentpage(page));
   },
+  performancepage:async({page},use)=>{
+    await use(new Performancepage(page));
+  }
 });
 
 export { expect };
