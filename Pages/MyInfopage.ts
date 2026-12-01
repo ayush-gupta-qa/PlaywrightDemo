@@ -11,11 +11,19 @@ export class MyInfopage {
    readonly licenseExpiryDate: Locator;
    readonly month: Locator;
    readonly selectmonth: Locator;
-   // readonly year: Locator;
-   // readonly selectyear: Locator;
-   // //readonly selectdate: Locator;
    readonly savebutton: Locator;
    readonly successmessage: Locator;
+
+   readonly contactdetails: Locator;
+   readonly street1: Locator;
+   readonly city: Locator;
+   readonly state: Locator;
+   readonly zipcode: Locator;
+   readonly country: Locator;
+   readonly saveButton: Locator;
+   readonly addAttachmentButton: Locator;
+   readonly chooseFile: Locator;
+   readonly saveAttachmentButton: Locator;
 
    constructor(page : Page)
    {
@@ -29,11 +37,19 @@ export class MyInfopage {
        this.licenseExpiryDate=page.locator("(//label[text()='License Expiry Date']/following::input['oxd-input oxd-input--active'])[1]");
        this.month=page.locator('.oxd-text.oxd-text--p').nth(0);
        this.selectmonth=page.getByRole('listitem').nth(10);
-      //  this.year=page.locator('.oxd-calendar-selector-year');
-      //  this.selectyear=page.getByRole('listitem',{name:'2026'});
-      //  //this.selectdate=page.getByText('29', { exact: true });
-       this.savebutton=page.getByRole('button', { name: ' Save ' }).nth(0);
+       this.savebutton=page.getByRole('button',{name:' Save '}).nth(0);
        this.successmessage=page.locator('.oxd-toast-content-text');
+
+       this.contactdetails=page.getByRole('link', {name:'Contact Details'});
+       this.street1=page.locator("(//label[text()='Street 1']/../following-sibling::div/input)[1]");
+       this.city=page.locator("(//label[text()='City']/../following-sibling::div/input)[1]");
+       this.state=page.locator("(//label[text()='State/Province']/../following-sibling::div/input)[1]");
+       this.zipcode=page.locator("(//label[text()='Zip/Postal Code']/../following-sibling::div/input)[1]");
+       this.country = page.locator('.oxd-select-text');
+       this.saveButton=page.getByRole('button', {name:' Save '}).nth(0);
+       this.addAttachmentButton=page.getByRole('button', {name: ' Add ' });
+       this.chooseFile = page.locator('input[type="file"]');
+       this.saveAttachmentButton = page.getByRole('button',{name: 'Save'}).nth(1);
    }
 
    async clickonmyinfo() {
@@ -44,7 +60,6 @@ export class MyInfopage {
    }
    async enterFirstName(firstname: string) {
       await this.firstname.fill(firstname);
-
     }
    async entermiddlename(middlename: string) {
       await this.middlename.fill(middlename);
@@ -54,27 +69,7 @@ export class MyInfopage {
     }
    async enteremployeeId(employeeId: string) {
       await this.employeeId.fill(employeeId);
-    }
-   // async selectlicenseExpiryDate() {
-   //    await this.licenseExpiryDate.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectmonth() {
-   //    await this.month.click();
-   //    await this.page.waitForTimeout(5000);
-   //    await this.selectmonth.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectyear() {
-   //    await this.year.click();
-   //    await this.page.waitForTimeout(5000);
-   //    await this.selectyear.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectdate() {
-   //    await this.selectdate.click();
-   //    await this.page.waitForTimeout(5000);
-   // }  
+    }  
    async clickonsavebutton() {
       await this.savebutton.click();
       await this.page.waitForTimeout(5000);
@@ -82,4 +77,36 @@ export class MyInfopage {
    async validatesuccessmessageVisibility() {
       await expect(this.myinfoDBLoc).toBeVisible({timeout:5000});
    }
+
+   async clickoncontactdetails() {
+      await this.contactdetails.click();
+      await this.page.waitForLoadState('domcontentloaded');
+   }
+   async enterstreet1(street1: string) {
+      await this.street1.fill(street1);
+   }
+   async entercity(city: string) {
+      await this.city.fill(city);
+   }
+   async enterstate(state: string) {
+      await this.state.fill(state);
+   }
+   async enterzipcode(zipcode: string) {
+      await this.zipcode.fill(zipcode);
+   }
+   async clickoncountry() {
+      await this.country.click();
+      await this.page.getByText('India', { exact: true }).click();
+      await this.page.waitForLoadState('domcontentloaded');
+   }
+   async clickonsaveButton() {
+      await this.saveButton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async uploadAttachment() {
+    await this.addAttachmentButton.click();
+    await this.chooseFile.setInputFiles('Test-Data/demo.png');
+    await this.saveAttachmentButton.click();
+    await this.page.waitForTimeout(5000);
+  } 
 }
