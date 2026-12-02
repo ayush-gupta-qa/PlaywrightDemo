@@ -37,6 +37,22 @@ test.describe.serial('My Info Module', () => {
             await myinfopage.enteremployeeId('abc');
         });
 
+        // await test.step('Update License Expiry Date', async () => {
+        //     await myinfopage.selectlicenseExpiryDate();
+        // });
+
+        // await test.step('Update Month', async () => {
+        //     await myinfopage.Selectmonth();
+        // });
+
+        // await test.step('Update Year', async () => {
+        //     await myinfopage.Selectyear();
+        // });
+
+        // await test.step('Update Date', async () => {
+        //     await myinfopage.Selectdate();
+        // });
+
         await test.step('Save Personal Details', async () => {
             await myinfopage.clickonsavebutton();
         });

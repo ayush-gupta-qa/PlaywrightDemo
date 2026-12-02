@@ -66,7 +66,6 @@ export const test = baseTest.extend<MyFixtures>({
   myinfopage:async({page},use)=>{
     await use(new MyInfopage(page));
   },
-
 });
 
 export { expect };

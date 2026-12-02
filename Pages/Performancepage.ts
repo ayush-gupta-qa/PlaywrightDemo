@@ -9,6 +9,7 @@ export class Performancepage {
     readonly clickOnsaveconfigure:Locator;
 
     //readonly clickonManageReview:Locator;
+
     
 
     constructor(page: Page) {
