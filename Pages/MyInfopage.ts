@@ -24,6 +24,12 @@ export class MyInfopage {
    readonly addAttachmentButton: Locator;
    readonly chooseFile: Locator;
    readonly saveAttachmentButton: Locator;
+   readonly editbutton: Locator;
+   readonly comment: Locator;
+   readonly savecommentbutton: Locator;
+   readonly downloadbutton: Locator;
+   readonly deletebutton: Locator;
+   readonly yesdeletebutton: Locator;
 
    constructor(page : Page)
    {
@@ -50,6 +56,12 @@ export class MyInfopage {
        this.addAttachmentButton=page.getByRole('button', {name: ' Add ' });
        this.chooseFile = page.locator('input[type="file"]');
        this.saveAttachmentButton = page.getByRole('button',{name: 'Save'}).nth(1);
+       this.editbutton=page.locator('button:has(.oxd-icon.bi-pencil-fill)');
+       this.comment=page.locator('textarea[placeholder="Type comment here"]');
+       this.savecommentbutton=page.getByRole('button', {name: ' Save '}).nth(1);
+       this.downloadbutton=page.locator('button:has(.oxd-icon.bi-download)');
+       this.deletebutton=page.locator('button:has(.oxd-icon.bi-trash)');
+       this.yesdeletebutton=page.getByRole('button', {name: ' Yes, Delete '});
    }
 
    async clickonmyinfo() {
@@ -104,9 +116,37 @@ export class MyInfopage {
       await this.page.waitForTimeout(5000);
    }
    async uploadAttachment() {
-    await this.addAttachmentButton.click();
-    await this.chooseFile.setInputFiles('Test-Data/demo.png');
-    await this.saveAttachmentButton.click();
+      await this.addAttachmentButton.click();
+      await this.chooseFile.setInputFiles('Test-Data/demo.png');
+      await this.saveAttachmentButton.click();
+      await this.page.waitForTimeout(5000);
+  }
+  async clickoneditbutton() {
+    await this.editbutton.click();
+  }
+  async entercomment(comment: string) {
+    await this.comment.scrollIntoViewIfNeeded();
+    await this.comment.click();
+    await this.comment.fill(comment);
     await this.page.waitForTimeout(5000);
-  } 
+   }
+   async clickonsavecommentbutton() {
+      await this.savecommentbutton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondownloadbutton() {
+      const downloadPromise = this.page.waitForEvent('download');
+      await this.downloadbutton.click();
+      const download = await downloadPromise;
+      console.log('Downloaded file:', download.suggestedFilename());
+      await download.saveAs('C:/Users/JSC/Downloads/' + download.suggestedFilename());
+      console.log('Attachment saved successfully');
+   }
+   async clickondeletebutton() {
+      await this.deletebutton.click();
+   }
+   async clickonyesdeletebutton() {
+      await this.yesdeletebutton.click();
+      await this.page.waitForTimeout(5000);
+   }
 }
