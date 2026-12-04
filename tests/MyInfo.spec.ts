@@ -46,7 +46,7 @@ test.describe.serial('My Info Module', () => {
         });
     });
 
-    test.only('2.Verify Contact Details Update', async ({ leftPanelPage, myinfopage }) => {
+    test('2.Verify Contact Details Update', async ({ leftPanelPage, myinfopage }) => {
 
         await test.step('Navigate to My Info module', async () => {
             await leftPanelPage.clickOnMyinfo();
@@ -86,6 +86,27 @@ test.describe.serial('My Info Module', () => {
 
         await test.step('Attach a file', async () => {
             await myinfopage.uploadAttachment();
+        });
+
+        await test.step('Click on Edit Button', async () => {
+            await myinfopage.clickoneditbutton();
+        });
+
+        await test.step('Enter Comment', async () => {
+            await myinfopage.entercomment('This is a test comment.');
+        });
+
+        await test.step('Save Comment', async () => {
+            await myinfopage.clickonsavecommentbutton();
+        });
+
+        await test.step('Download Attachment', async () => {
+            await myinfopage.clickondownloadbutton();
+        });
+
+        await test.step('Delete Attachment', async () => {
+            await myinfopage.clickondeletebutton();
+            await myinfopage.clickonyesdeletebutton();
         });
     });
 });
