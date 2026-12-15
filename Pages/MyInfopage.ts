@@ -31,6 +31,18 @@ export class MyInfopage {
    readonly deletebutton: Locator;
    readonly yesdeletebutton: Locator;
 
+   readonly EmergencyContact: Locator;
+   readonly addbutton: Locator;
+   readonly name: Locator;
+   readonly relationship: Locator;
+   readonly homeTelephone: Locator;
+   readonly saveEmergencyContactButton: Locator;
+   readonly editEmergencyContactButton: Locator;
+   readonly mobile: Locator;
+   readonly savebuttonEmergencyContact: Locator;
+   readonly deleteEmergencyContactButton: Locator;
+   readonly yesdeleteEmergencyContactButton: Locator;
+
    constructor(page : Page)
    {
        this.page=page;
@@ -62,6 +74,18 @@ export class MyInfopage {
        this.downloadbutton=page.locator('button:has(.oxd-icon.bi-download)');
        this.deletebutton=page.locator('button:has(.oxd-icon.bi-trash)');
        this.yesdeletebutton=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.EmergencyContact=page.getByRole('link', {name:'Emergency Contacts'});
+       this.addbutton=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.name=page.locator("(//label[text()='Name']/../following-sibling::div/input)[1]");
+       this.relationship=page.locator("(//label[text()='Relationship']/../following-sibling::div/input)[1]");
+       this.homeTelephone=page.locator("(//label[text()='Home Telephone']/../following-sibling::div/input)[1]");
+       this.saveEmergencyContactButton=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.editEmergencyContactButton=page.locator('button:has(.oxd-icon.bi-pencil-fill)');
+       this.mobile=page.locator("(//label[text()='Mobile']/../following-sibling::div/input)[1]");
+       this.savebuttonEmergencyContact=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.deleteEmergencyContactButton=page.locator('button:has(.oxd-icon.bi-trash)');
+       this.yesdeleteEmergencyContactButton=page.getByRole('button', {name: ' Yes, Delete '});
    }
 
    async clickonmyinfo() {
@@ -147,6 +171,42 @@ export class MyInfopage {
    }
    async clickonyesdeletebutton() {
       await this.yesdeletebutton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonEmergencyContact() {
+      await this.EmergencyContact.click();
+   }
+   async clickonaddbutton() {
+      await this.addbutton.click();
+   }
+   async entername(name: string) {
+      await this.name.fill(name);
+   }
+   async enterrelationship(relationship: string) {
+      await this.relationship.fill(relationship);
+   }
+   async enterhomeTelephone(homeTelephone: string) {
+      await this.homeTelephone.fill(homeTelephone);
+   }
+   async clickonsaveEmergencyContactButton() {
+      await this.saveEmergencyContactButton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditEmergencyContactButton() {
+      await this.editEmergencyContactButton.click();
+   }
+   async entermobile(mobile: string) {
+      await this.mobile.fill(mobile);
+   }
+   async clickonsavebuttonEmergencyContact() {
+      await this.savebuttonEmergencyContact.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondeleteEmergencyContactButton() {
+      await this.deleteEmergencyContactButton.click();
+   }
+   async clickonyesdeleteEmergencyContactButton() {
+      await this.yesdeleteEmergencyContactButton.click();
       await this.page.waitForTimeout(5000);
    }
 }
