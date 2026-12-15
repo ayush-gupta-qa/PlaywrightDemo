@@ -35,7 +35,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',                  // Automatically attached to Allure
     video: 'retain-on-failure',                     // Automatically attached to Allure
-
+    acceptDownloads: true,
   },
   
 
@@ -91,6 +91,5 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
-  
   
 });

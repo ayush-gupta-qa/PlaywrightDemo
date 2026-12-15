@@ -11,11 +11,37 @@ export class MyInfopage {
    readonly licenseExpiryDate: Locator;
    readonly month: Locator;
    readonly selectmonth: Locator;
-   // readonly year: Locator;
-   // readonly selectyear: Locator;
-   // //readonly selectdate: Locator;
    readonly savebutton: Locator;
    readonly successmessage: Locator;
+
+   readonly contactdetails: Locator;
+   readonly street1: Locator;
+   readonly city: Locator;
+   readonly state: Locator;
+   readonly zipcode: Locator;
+   readonly country: Locator;
+   readonly saveButton: Locator;
+   readonly addAttachmentButton: Locator;
+   readonly chooseFile: Locator;
+   readonly saveAttachmentButton: Locator;
+   readonly editbutton: Locator;
+   readonly comment: Locator;
+   readonly savecommentbutton: Locator;
+   readonly downloadbutton: Locator;
+   readonly deletebutton: Locator;
+   readonly yesdeletebutton: Locator;
+
+   readonly EmergencyContact: Locator;
+   readonly addbutton: Locator;
+   readonly name: Locator;
+   readonly relationship: Locator;
+   readonly homeTelephone: Locator;
+   readonly saveEmergencyContactButton: Locator;
+   readonly editEmergencyContactButton: Locator;
+   readonly mobile: Locator;
+   readonly savebuttonEmergencyContact: Locator;
+   readonly deleteEmergencyContactButton: Locator;
+   readonly yesdeleteEmergencyContactButton: Locator;
 
    constructor(page : Page)
    {
@@ -29,11 +55,37 @@ export class MyInfopage {
        this.licenseExpiryDate=page.locator("(//label[text()='License Expiry Date']/following::input['oxd-input oxd-input--active'])[1]");
        this.month=page.locator('.oxd-text.oxd-text--p').nth(0);
        this.selectmonth=page.getByRole('listitem').nth(10);
-      //  this.year=page.locator('.oxd-calendar-selector-year');
-      //  this.selectyear=page.getByRole('listitem',{name:'2026'});
-      //  //this.selectdate=page.getByText('29', { exact: true });
-       this.savebutton=page.getByRole('button', { name: ' Save ' }).nth(0);
+       this.savebutton=page.getByRole('button',{name:' Save '}).nth(0);
        this.successmessage=page.locator('.oxd-toast-content-text');
+
+       this.contactdetails=page.getByRole('link', {name:'Contact Details'});
+       this.street1=page.locator("(//label[text()='Street 1']/../following-sibling::div/input)[1]");
+       this.city=page.locator("(//label[text()='City']/../following-sibling::div/input)[1]");
+       this.state=page.locator("(//label[text()='State/Province']/../following-sibling::div/input)[1]");
+       this.zipcode=page.locator("(//label[text()='Zip/Postal Code']/../following-sibling::div/input)[1]");
+       this.country = page.locator('.oxd-select-text');
+       this.saveButton=page.getByRole('button', {name:' Save '}).nth(0);
+       this.addAttachmentButton=page.getByRole('button', {name: ' Add ' });
+       this.chooseFile = page.locator('input[type="file"]');
+       this.saveAttachmentButton = page.getByRole('button',{name: 'Save'}).nth(1);
+       this.editbutton=page.locator('button:has(.oxd-icon.bi-pencil-fill)');
+       this.comment=page.locator('textarea[placeholder="Type comment here"]');
+       this.savecommentbutton=page.getByRole('button', {name: ' Save '}).nth(1);
+       this.downloadbutton=page.locator('button:has(.oxd-icon.bi-download)');
+       this.deletebutton=page.locator('button:has(.oxd-icon.bi-trash)');
+       this.yesdeletebutton=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.EmergencyContact=page.getByRole('link', {name:'Emergency Contacts'});
+       this.addbutton=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.name=page.locator("(//label[text()='Name']/../following-sibling::div/input)[1]");
+       this.relationship=page.locator("(//label[text()='Relationship']/../following-sibling::div/input)[1]");
+       this.homeTelephone=page.locator("(//label[text()='Home Telephone']/../following-sibling::div/input)[1]");
+       this.saveEmergencyContactButton=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.editEmergencyContactButton=page.locator('button:has(.oxd-icon.bi-pencil-fill)');
+       this.mobile=page.locator("(//label[text()='Mobile']/../following-sibling::div/input)[1]");
+       this.savebuttonEmergencyContact=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.deleteEmergencyContactButton=page.locator('button:has(.oxd-icon.bi-trash)');
+       this.yesdeleteEmergencyContactButton=page.getByRole('button', {name: ' Yes, Delete '});
    }
 
    async clickonmyinfo() {
@@ -44,7 +96,6 @@ export class MyInfopage {
    }
    async enterFirstName(firstname: string) {
       await this.firstname.fill(firstname);
-
     }
    async entermiddlename(middlename: string) {
       await this.middlename.fill(middlename);
@@ -54,32 +105,108 @@ export class MyInfopage {
     }
    async enteremployeeId(employeeId: string) {
       await this.employeeId.fill(employeeId);
-    }
-   // async selectlicenseExpiryDate() {
-   //    await this.licenseExpiryDate.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectmonth() {
-   //    await this.month.click();
-   //    await this.page.waitForTimeout(5000);
-   //    await this.selectmonth.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectyear() {
-   //    await this.year.click();
-   //    await this.page.waitForTimeout(5000);
-   //    await this.selectyear.click();
-   //    await this.page.waitForTimeout(5000);
-   //  }
-   // async Selectdate() {
-   //    await this.selectdate.click();
-   //    await this.page.waitForTimeout(5000);
-   // }  
+    }  
    async clickonsavebutton() {
       await this.savebutton.click();
       await this.page.waitForTimeout(5000);
    }
    async validatesuccessmessageVisibility() {
       await expect(this.myinfoDBLoc).toBeVisible({timeout:5000});
+   }
+
+   async clickoncontactdetails() {
+      await this.contactdetails.click();
+      await this.page.waitForLoadState('domcontentloaded');
+   }
+   async enterstreet1(street1: string) {
+      await this.street1.fill(street1);
+   }
+   async entercity(city: string) {
+      await this.city.fill(city);
+   }
+   async enterstate(state: string) {
+      await this.state.fill(state);
+   }
+   async enterzipcode(zipcode: string) {
+      await this.zipcode.fill(zipcode);
+   }
+   async clickoncountry() {
+      await this.country.click();
+      await this.page.getByText('India', { exact: true }).click();
+      await this.page.waitForLoadState('domcontentloaded');
+   }
+   async clickonsaveButton() {
+      await this.saveButton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async uploadAttachment() {
+      await this.addAttachmentButton.click();
+      await this.chooseFile.setInputFiles('Test-Data/demo.png');
+      await this.saveAttachmentButton.click();
+      await this.page.waitForTimeout(5000);
+  }
+  async clickoneditbutton() {
+    await this.editbutton.click();
+  }
+  async entercomment(comment: string) {
+    await this.comment.scrollIntoViewIfNeeded();
+    await this.comment.click();
+    await this.comment.fill(comment);
+    await this.page.waitForTimeout(5000);
+   }
+   async clickonsavecommentbutton() {
+      await this.savecommentbutton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondownloadbutton() {
+      const downloadPromise = this.page.waitForEvent('download');
+      await this.downloadbutton.click();
+      const download = await downloadPromise;
+      console.log('Downloaded file:', download.suggestedFilename());
+      await download.saveAs('C:/Users/JSC/Downloads/' + download.suggestedFilename());
+      console.log('Attachment saved successfully');
+   }
+   async clickondeletebutton() {
+      await this.deletebutton.click();
+   }
+   async clickonyesdeletebutton() {
+      await this.yesdeletebutton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonEmergencyContact() {
+      await this.EmergencyContact.click();
+   }
+   async clickonaddbutton() {
+      await this.addbutton.click();
+   }
+   async entername(name: string) {
+      await this.name.fill(name);
+   }
+   async enterrelationship(relationship: string) {
+      await this.relationship.fill(relationship);
+   }
+   async enterhomeTelephone(homeTelephone: string) {
+      await this.homeTelephone.fill(homeTelephone);
+   }
+   async clickonsaveEmergencyContactButton() {
+      await this.saveEmergencyContactButton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditEmergencyContactButton() {
+      await this.editEmergencyContactButton.click();
+   }
+   async entermobile(mobile: string) {
+      await this.mobile.fill(mobile);
+   }
+   async clickonsavebuttonEmergencyContact() {
+      await this.savebuttonEmergencyContact.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondeleteEmergencyContactButton() {
+      await this.deleteEmergencyContactButton.click();
+   }
+   async clickonyesdeleteEmergencyContactButton() {
+      await this.yesdeleteEmergencyContactButton.click();
+      await this.page.waitForTimeout(5000);
    }
 }

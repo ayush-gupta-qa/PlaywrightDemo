@@ -4,7 +4,7 @@ import * as allure from 'allure-js-commons';
 test.describe.serial('My Info Module', () => {
       test.setTimeout(120000);
 
-    test('Verify Personal Details Update', async ({ leftPanelPage, myinfopage }) => {
+    test('1.Verify Personal Details Update', async ({ leftPanelPage, myinfopage }) => {
 
         // Allure metadata
         await allure.epic('Employee Management');
@@ -37,28 +37,122 @@ test.describe.serial('My Info Module', () => {
             await myinfopage.enteremployeeId('abc');
         });
 
-        // await test.step('Update License Expiry Date', async () => {
-        //     await myinfopage.selectlicenseExpiryDate();
-        // });
-
-        // await test.step('Update Month', async () => {
-        //     await myinfopage.Selectmonth();
-        // });
-
-        // await test.step('Update Year', async () => {
-        //     await myinfopage.Selectyear();
-        // });
-
-        // await test.step('Update Date', async () => {
-        //     await myinfopage.Selectdate();
-        // });
-
         await test.step('Save Personal Details', async () => {
             await myinfopage.clickonsavebutton();
         });
 
         await test.step('Verify success message', async () => {
             await myinfopage.validatesuccessmessageVisibility();
+        });
+    });
+
+    test('2.Verify Contact Details Update', async ({ leftPanelPage, myinfopage }) => {
+
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Contact Details section', async () => {
+            await myinfopage.clickoncontactdetails();
+        });
+
+        await test.step('Update Street 1', async () => {
+            await myinfopage.enterstreet1('123 Main St');
+        });
+
+        await test.step('Update City', async () => {
+            await myinfopage.entercity('New York');
+        });
+
+        await test.step('Update State', async () => {
+            await myinfopage.enterstate('NY');
+        });
+
+        await test.step('Update Zip Code', async () => {
+            await myinfopage.enterzipcode('10001');
+        });
+
+        await test.step('Select Country', async () => {
+            await myinfopage.clickoncountry();
+        });
+
+        await test.step('Save Contact Details', async () => {
+            await myinfopage.clickonsaveButton();
+        });
+
+        await test.step('Attach a file', async () => {
+            await myinfopage.uploadAttachment();
+        });
+
+        await test.step('Click on Edit Button', async () => {
+            await myinfopage.clickoneditbutton();
+        });
+
+        await test.step('Enter Comment', async () => {
+            await myinfopage.entercomment('This is a test comment.');
+        });
+
+        await test.step('Save Comment', async () => {
+            await myinfopage.clickonsavecommentbutton();
+        });
+
+        await test.step('Download Attachment', async () => {
+            await myinfopage.clickondownloadbutton();
+        });
+
+        await test.step('Delete Attachment', async () => {
+            await myinfopage.clickondeletebutton();
+            await myinfopage.clickonyesdeletebutton();
+        });
+    });
+     
+    test('3.Verify Emergency Contact Update', async ({ leftPanelPage, myinfopage }) => {
+            
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Emergency Contact section', async () => {
+            await myinfopage.clickonEmergencyContact();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbutton();
+        });
+
+        await test.step('Enter Name', async () => {
+            await myinfopage.entername('John Doe');
+        });
+
+        await test.step('Enter Relationship', async () => {
+            await myinfopage.enterrelationship('Brother');
+        });
+
+        await test.step('Enter Home Telephone', async () => {
+            await myinfopage.enterhomeTelephone('1234567890');
+        });
+
+        await test.step('Save Emergency Contact', async () => {
+            await myinfopage.clickonsaveEmergencyContactButton();
+        });
+
+        await test.step('Edit Emergency Contact', async () => {
+            await myinfopage.clickoneditEmergencyContactButton();
+            await myinfopage.entermobile('0987654321');
+            await myinfopage.clickonsavebuttonEmergencyContact();
+        });
+
+        await test.step('Delete Emergency Contact', async () => {
+            await myinfopage.clickondeleteEmergencyContactButton();
+            await myinfopage.clickonyesdeleteEmergencyContactButton();
         });
     });
 });
