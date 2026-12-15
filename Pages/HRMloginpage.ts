@@ -10,17 +10,19 @@ export class HRMloginpage {
 
     constructor(page:Page)
     {
-         this.page=page;
-         this.userNameLoc=page.getByRole('textbox',{name:'username'});
-         this.passwordLoc=page.getByRole('textbox',{name:'password'});
-         this.submitButtonLoc=page.getByRole('button',{name:'Login'});
-         this.dbpagevisible=page.getByRole('heading',{name:'Dashboard'});
+      this.page=page;
+      this.userNameLoc=page.getByRole('textbox',{name:'username'});
+      this.passwordLoc=page.getByRole('textbox',{name:'password'});
+      this.submitButtonLoc=page.getByRole('button',{name:'Login'});
+      this.dbpagevisible=page.getByRole('heading',{name:'Dashboard'});
     }
     async enterUserName(username:string){
-        await this.userNameLoc.fill(username);
+      await this.userNameLoc.fill(username);
+      console.log('username:->', username);
     }
     async enterPassword(password:string){
         await this.passwordLoc.fill(password);
+        console.log('password:->', password);
     }
     async clicksubmitButton(){
       await this.submitButtonLoc.click();

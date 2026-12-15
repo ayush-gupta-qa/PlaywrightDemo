@@ -28,19 +28,17 @@ export class Timesheetpage{
      this.activityDropdownOption=page.getByRole('listbox').getByRole("option");
      this.mondaytiming=page.locator("(//input[@class='oxd-input oxd-input--active'])[1]");
      this.clickAddRow=page.locator("//i[@class='oxd-icon bi-plus']");
-
-
   }
+  
   async enterEmployeeName(name:string){
     
         // Enter employee name
         await this.employeeName.fill(name);
         await this.page.waitForTimeout(5000);
         const employeesuggest = this.page.locator("(//div[@role='option'])[1]");
-        await employeesuggest.click();
-
-        
+        await employeesuggest.click();   
   }
+
   async clickView(){
     await this.employeeView.click();
     await this.page.waitForLoadState('load');

@@ -109,4 +109,50 @@ test.describe.serial('My Info Module', () => {
             await myinfopage.clickonyesdeletebutton();
         });
     });
+     
+    test('3.Verify Emergency Contact Update', async ({ leftPanelPage, myinfopage }) => {
+            
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Emergency Contact section', async () => {
+            await myinfopage.clickonEmergencyContact();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbutton();
+        });
+
+        await test.step('Enter Name', async () => {
+            await myinfopage.entername('John Doe');
+        });
+
+        await test.step('Enter Relationship', async () => {
+            await myinfopage.enterrelationship('Brother');
+        });
+
+        await test.step('Enter Home Telephone', async () => {
+            await myinfopage.enterhomeTelephone('1234567890');
+        });
+
+        await test.step('Save Emergency Contact', async () => {
+            await myinfopage.clickonsaveEmergencyContactButton();
+        });
+
+        await test.step('Edit Emergency Contact', async () => {
+            await myinfopage.clickoneditEmergencyContactButton();
+            await myinfopage.entermobile('0987654321');
+            await myinfopage.clickonsavebuttonEmergencyContact();
+        });
+
+        await test.step('Delete Emergency Contact', async () => {
+            await myinfopage.clickondeleteEmergencyContactButton();
+            await myinfopage.clickonyesdeleteEmergencyContactButton();
+        });
+    });
 });
