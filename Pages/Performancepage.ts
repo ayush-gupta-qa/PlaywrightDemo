@@ -81,7 +81,7 @@ export class Performancepage {
      //await this.page.waitForLoadState('networkidle'); 
     }
     async selectSupervisorReviewer(supervisorName: string) {
-  await this.SupervisorReviewer.fill('Ranga');
+  await this.SupervisorReviewer.fill(supervisorName);
   await this.page.waitForTimeout(5000);
   await this.SupervisorDropdownOption.click();
 }

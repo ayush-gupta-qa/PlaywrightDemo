@@ -8,6 +8,7 @@ import { Timesheetpage } from '../Pages/Timesheetpage';
 import { Recruitmentpage } from '../Pages/Recruitmentpage';
 import { Performancepage } from '../Pages/Performancepage';
 import { MyInfopage } from '../Pages/MyInfopage';
+import { PIMFixturePage } from '../Pages/PIMFixturepage';
 
 
 type MyFixtures = {
@@ -21,6 +22,7 @@ type MyFixtures = {
   myinfopage: MyInfopage;
   dashboardInit: void;
   performancepage: Performancepage;
+  pimFixture: PIMFixturePage;
 };
 
 export const test = baseTest.extend<MyFixtures>({
@@ -66,6 +68,9 @@ export const test = baseTest.extend<MyFixtures>({
   myinfopage:async({page},use)=>{
     await use(new MyInfopage(page));
   },
+  pimFixture:async({page},use)=>{
+    await use(new PIMFixturePage(page));
+  }
 });
 
 export { expect };
