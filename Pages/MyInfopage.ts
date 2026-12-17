@@ -43,6 +43,29 @@ export class MyInfopage {
    readonly deleteEmergencyContactButton: Locator;
    readonly yesdeleteEmergencyContactButton: Locator;
 
+   readonly dependents: Locator;
+   readonly addbuttondependents: Locator;
+   readonly namedependents: Locator;
+   readonly Relationship: Locator;
+   readonly selectrelationship: Locator;
+   readonly savebuttondependents: Locator;
+   readonly editbuttondependents: Locator;
+   readonly dateofbirth: Locator;
+   readonly selectdateofbirth: Locator;
+   readonly saveButtondependents: Locator;
+   readonly deleteButtondependents: Locator;
+   readonly yesdeleteButtondependents: Locator;
+
+   readonly immigration: Locator;
+   readonly addbuttonimmigration: Locator;
+   readonly number: Locator;
+   readonly savebuttonimmigration: Locator;
+   readonly editbuttonimmigration: Locator;
+   readonly issueby: Locator;
+   readonly saveButtonimmigration: Locator;
+   readonly deleteButtonimmigration: Locator;
+   readonly yesdeleteButtonimmigration: Locator;
+
    constructor(page : Page)
    {
        this.page=page;
@@ -86,6 +109,29 @@ export class MyInfopage {
        this.savebuttonEmergencyContact=page.getByRole('button', {name: ' Save '}).nth(0);
        this.deleteEmergencyContactButton=page.locator('button:has(.oxd-icon.bi-trash)');
        this.yesdeleteEmergencyContactButton=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.dependents=page.getByRole('link', {name:'Dependents'});
+       this.addbuttondependents=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.namedependents=page.locator("(//label[text()='Name']/../following-sibling::div/input)[1]");
+       this.Relationship=page.locator("(//label[text()='Relationship']/../following-sibling::div/div)[1]");
+       this.selectrelationship=page.getByRole('option', {name: 'Child',exact: true});
+       this.savebuttondependents=page.getByRole('button', {name: 'Save',exact: true});
+       this.editbuttondependents=page.locator('button:has(.oxd-icon.bi-pencil-fill)');
+       this.dateofbirth=page.locator("(//label[text()='Date of Birth']/../following-sibling::div/div)[1]");
+       this.selectdateofbirth=page.locator("//div[@class='oxd-calendar-date' and text()='10']");
+       this.saveButtondependents=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.deleteButtondependents=page.locator('button:has(.oxd-icon.bi-trash)');
+       this.yesdeleteButtondependents=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.immigration=page.getByRole('link', {name:'Immigration'});
+       this.addbuttonimmigration=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.number=page.locator("(//label[text()='Number']/../following-sibling::div/input)[1]");
+       this.savebuttonimmigration=page.getByRole('button', {name: 'Save',exact: true});
+       this.editbuttonimmigration=page.locator('button:has(.oxd-icon.bi-pencil-fill)').nth(0);
+       this.issueby=page.locator('.oxd-select-text');
+       this.saveButtonimmigration=page.getByRole('button', {name: ' Save '}).nth(0);
+       this.deleteButtonimmigration=page.locator('button:has(.oxd-icon.bi-trash)').nth(0);
+       this.yesdeleteButtonimmigration=page.getByRole('button', {name: ' Yes, Delete '});
    }
 
    async clickonmyinfo() {
@@ -207,6 +253,73 @@ export class MyInfopage {
    }
    async clickonyesdeleteEmergencyContactButton() {
       await this.yesdeleteEmergencyContactButton.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondependents() {
+      await this.dependents.click();
+   }
+   async clickonaddbuttondependents() {
+      await this.addbuttondependents.click();
+   }
+   async enternamedependents(namedependents: string) {
+      await this.namedependents.fill(namedependents);
+   }
+   async clickonrelationship() {
+      await this.Relationship.click();
+      await this.selectrelationship.click();
+   }
+   async clickonsavebuttondependents() {
+      await this.savebuttondependents.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditbuttondependents() {
+      await this.editbuttondependents.click();
+   }
+   async clickondateofbirth() {
+      await this.dateofbirth.click();
+      await this.selectdateofbirth.click();
+   }
+   async clickonsaveButtondependents() {
+      await this.saveButtondependents.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondeletebuttondependents() {
+      await this.deleteButtondependents.click();
+   }
+   async clickonyesdeletebuttondependents() {
+      await this.yesdeleteButtondependents.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonimmigration() {
+      await this.immigration.click();
+   }
+   async clickonaddbuttonimmigration() {
+      await this.addbuttonimmigration.click();
+   }
+   async enternumber(number: string) {
+      await this.number.fill(number);
+   }
+   async clickonsavebuttonimmigration() {
+      await this.savebuttonimmigration.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditbuttonimmigration() {
+      await this.editbuttonimmigration.click();
+   }
+   async clickonselectcountry() {
+      await this.issueby.click();
+      await this.page.getByText('India', { exact: true }).click();
+      await this.page.waitForLoadState('domcontentloaded');
+   }
+   async clickonsaveButtonimmigration() {
+      await this.saveButtonimmigration.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondeleteButtonimmigration() {
+      await this.deleteButtonimmigration.click();
+   }
+   async clickonyesdeleteButtonimmigration() {
+      await this.yesdeleteButtonimmigration.click();
       await this.page.waitForTimeout(5000);
    }
 }
