@@ -1,5 +1,7 @@
 import { test,expect } from '../Fixtures/customFixtures';
 import * as allure from 'allure-js-commons';
+//import { PIMpage } from '../Pages/PIMpage';
+//import { crudPIMpage } from '../Pages/crudPIMpage';
 
 test.describe.serial('Performance Module', () => {
       test.setTimeout(120000);
@@ -30,9 +32,39 @@ test.describe.serial('Performance Module', () => {
                 await test.step('click save Button',async()=>{
                     await performancepage.clickSaveConfigure();
                     });
+                    
       });
       
-      test('2 Manage Review',async({leftPanelPage,performancepage})=>{
+      test('2 Add Employee',async({leftPanelPage,pimFixture})=>{
+        await test.step('Navigate to PIM Module', async () => {
+                    await leftPanelPage.clickOnPIM();
+                });
+        await test.step('Click on Add button', async () => {
+                      await pimFixture.clickaddButton();
+                    });
+        await test.step('Enter First Name',async()=>{
+            await pimFixture.enteremployeeFirstName('Megha');
+        });
+        await test.step('Enter Last Name',async()=>{
+            await pimFixture.enteremployeeLastName('Lonare');
+        });
+        await test.step('Click on Save Button',async()=>{
+            await pimFixture.clickOnsaveButton();
+        });
+        await test.step('click on Report-to',async()=>{
+            await pimFixture.clickOnReportTo();
+        });
+        await test.step('Assign Supervior',async()=>{
+            await pimFixture.ClickAssignSupervisors();
+        });
+        await test.step('Supervisor Name',async()=>{
+            await pimFixture.fillSupervisorName('John Doe');
+        });
+        await test.step('Reporting Method',async()=>{
+            await pimFixture.selectReportingMethodDirect();
+        });
+    });
+        test('3 Manage Review',async({leftPanelPage,performancepage})=>{
                 await test.step('Navigate to Performance Module', async () => {
                     await leftPanelPage.clickOnPerformance();
                 });
@@ -50,7 +82,7 @@ test.describe.serial('Performance Module', () => {
                 });
 
                    await test.step('click on supervisor reviews',async()=>{
-                    await performancepage.selectSupervisorReviewer('r');
+                    await performancepage.selectSupervisorReviewer('Ranga  Akunuri');
                 })
 
                 await test.step('should set Review Period Start Date', async () => {
