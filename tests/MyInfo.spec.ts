@@ -155,4 +155,90 @@ test.describe.serial('My Info Module', () => {
             await myinfopage.clickonyesdeleteEmergencyContactButton();
         });
     });
-});
+
+    test('4.Verify Dependents Update', async ({ leftPanelPage, myinfopage }) => {
+
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Dependents section', async () => {
+            await myinfopage.clickondependents();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbuttondependents();
+        });
+
+        await test.step('Enter Name', async () => {
+            await myinfopage.enternamedependents('Jane Doe');
+        });
+
+        await test.step('Select Relationship', async () => {
+            await myinfopage.clickonrelationship();
+        });
+
+        await test.step('Save Dependent', async () => {
+            await myinfopage.clickonsavebuttondependents();
+        });
+
+        await test.step('Edit Dependent', async () => {
+            await myinfopage.clickoneditbuttondependents();
+            await myinfopage.clickondateofbirth();
+            await myinfopage.clickonsaveButtondependents();
+        });
+
+        await test.step('Delete Dependent', async () => {
+            await myinfopage.clickondeletebuttondependents();
+            await myinfopage.clickonyesdeletebuttondependents();
+        });
+    });
+    test('5.Verify Immigration Update', async ({ leftPanelPage, myinfopage }) => {
+
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Immigration section', async () => {
+            await myinfopage.clickonimmigration();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbuttonimmigration();
+        });
+
+        await test.step('Enter Number', async () => {
+            await myinfopage.enternumber('A1234567');
+        });
+
+        await test.step('Save Immigration', async () => {
+            await myinfopage.clickonsavebuttonimmigration();
+        });
+
+        await test.step('Edit Immigration', async () => {
+            await myinfopage.clickoneditbuttonimmigration();
+        });
+
+        await test.step('Select Country', async () => {
+            await myinfopage.clickonselectcountry();
+        });
+
+        await test.step('Save Immigration', async () => {
+            await myinfopage.clickonsaveButtonimmigration();
+        });
+
+        await test.step('Delete Immigration', async () => {
+            await myinfopage.clickondeleteButtonimmigration();
+            await myinfopage.clickonyesdeleteButtonimmigration();
+        });
+      });
+    
+    });
