@@ -9,10 +9,14 @@ export class PIMFixturePage {
   readonly saveButton: Locator;
   readonly clickreportto: Locator;
   readonly assignedsupervior: Locator;
-  //readonly clickSupervior: Locator;
+  
   readonly nameInput: Locator;
   readonly reportingMethodDropdown: Locator;
   readonly directOption: Locator;
+  readonly clickSupervior: Locator;
+  readonly employeeListLoc:Locator;
+  readonly employeeName: Locator;
+  readonly searchButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,7 +24,7 @@ export class PIMFixturePage {
     this.clickonAdd = page.getByRole('link', { name: 'Add Employee', exact: true });
     this.employeeFirstName = page.locator("input[name='firstName']");
     this.employeeLastName = page.locator("input[name='lastName']");
-    this.saveButton = page.locator("button[type='submit']");
+    this.saveButton = page.locator("//button[@type='submit']");
     this.clickreportto = page.getByRole('link', { name: 'Report-to' });
     this.assignedsupervior = page.locator("(//button[normalize-space()='Add'])[1]");
    
@@ -29,7 +33,10 @@ export class PIMFixturePage {
       "//label[contains(., 'Reporting Method')]/ancestor::div[contains(@class, 'oxd-input-group')]//div[contains(@class, 'oxd-select-text-input') or contains(@class, 'oxd-select-text')]"
     ).first();
     this.directOption = page.locator("//div[@role='option']//span[text()='Direct']");
-    // this.clickSupervior = page.locator("button[type='submit']");
+    this.clickSupervior = page.locator("//Button[text()=' Save ']");
+    this.employeeListLoc=page.locator("//a[text()='Employee List']");
+    this.employeeName=page.locator("(//input[@placeholder='Type for hints...'])[1]");
+         this.searchButton=page.locator("button[type='submit']");
   }
 
   // Wait for loader to disappear
@@ -76,9 +83,11 @@ export class PIMFixturePage {
   async fillSupervisorName(name: string) {
     await expect(this.nameInput).toBeVisible({ timeout: 15000 });
     await this.nameInput.fill(name);
+    await this.waitForLoader();
     const suggestion = this.page.locator('.oxd-autocomplete-option').filter({ hasText: name }).first();
     await expect(suggestion).toBeVisible({ timeout: 15000 });
     await suggestion.click();
+
 }
 
   async selectReportingMethodDirect() {
@@ -88,8 +97,20 @@ export class PIMFixturePage {
     await this.directOption.click();
   }
 
- /* async clickOnSupervior() {
+ async clickOnSupervior() {
     await this.clickSupervior.click();
     await this.waitForLoader();
-  }*/
+  }
+  async clickOnEmployeeListLoc(){
+     await this.employeeListLoc.click();
+     await this.page.waitForLoadState('load');
+    }
+  async enteronEmployeename(employeename:string){
+     await this.employeeName.fill(employeename);
+     await this.page.waitForLoadState('load');
+    }
+  async clickOnsearchButton(){
+     await this.searchButton.click();
+     await this.page.waitForTimeout(5000);
+    }
 }
