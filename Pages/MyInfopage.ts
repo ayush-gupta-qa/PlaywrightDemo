@@ -66,6 +66,27 @@ export class MyInfopage {
    readonly deleteButtonimmigration: Locator;
    readonly yesdeleteButtonimmigration: Locator;
 
+   readonly Qualifications: Locator;
+   readonly addbuttonQualifications: Locator;
+   readonly company: Locator;
+   readonly jobtitle: Locator;
+   readonly savebuttonQualifications: Locator;
+   readonly editbuttonQualifications: Locator;
+   readonly commentQualifications: Locator;
+   readonly savecommentbuttonQualifications: Locator;
+   readonly deletebuttonQualifications: Locator;
+   readonly yesdeletebuttonQualifications: Locator;
+   readonly Memberships: Locator;
+   readonly addbuttonmemberships: Locator;
+   readonly membership: Locator;
+   readonly selectmembership: Locator;
+   readonly savebuttonmemberships: Locator;
+   readonly editbuttonmemberships: Locator;
+   readonly subscriptionamount: Locator;
+   readonly SaveButtonmemberships: Locator;
+   readonly deletebuttonmemberships: Locator;
+   readonly yesdeletebuttonmemberships: Locator;
+
    constructor(page : Page)
    {
        this.page=page;
@@ -132,6 +153,28 @@ export class MyInfopage {
        this.saveButtonimmigration=page.getByRole('button', {name: ' Save '}).nth(0);
        this.deleteButtonimmigration=page.locator('button:has(.oxd-icon.bi-trash)').nth(0);
        this.yesdeleteButtonimmigration=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.Qualifications=page.getByRole('link', {name:'Qualifications'});
+       this.addbuttonQualifications=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.company=page.locator("(//label[text()='Company']/../following-sibling::div/input)[1]");
+       this.jobtitle=page.locator("(//label[text()='Job Title']/../following-sibling::div/input)[1]");
+       this.savebuttonQualifications=page.getByRole('button', {name: 'Save',exact: true});
+       this.editbuttonQualifications=page.locator('button:has(.oxd-icon.bi-pencil-fill)').nth(0);
+       this.commentQualifications=page.locator("(//label[text()='Comment']/../following-sibling::div/textarea)[1]");
+       this.savecommentbuttonQualifications=page.getByRole('button', {name: 'Save',exact: true});
+       this.deletebuttonQualifications=page.locator('button:has(.oxd-icon.bi-trash)').nth(0);
+       this.yesdeletebuttonQualifications=page.getByRole('button', {name: ' Yes, Delete '});
+
+       this.Memberships=page.getByRole('link', {name:'Memberships'});
+       this.addbuttonmemberships=page.getByRole('button', {name: ' Add '}).nth(0);
+       this.membership=page.locator("(//label[text()='Membership']/../following-sibling::div/div)[1]");
+       this.selectmembership=page.getByRole('option', {name: 'ACCA',exact: true});
+       this.savebuttonmemberships=page.getByRole('button', {name: 'Save',exact: true});
+       this.editbuttonmemberships=page.locator('button:has(.oxd-icon.bi-pencil-fill)').nth(0);
+       this.subscriptionamount=page.locator("(//label[text()='Subscription Amount']/../following-sibling::div/input)[1]");
+       this.SaveButtonmemberships=page.getByRole('button', {name: 'Save',exact: true});
+       this.deletebuttonmemberships=page.locator('button:has(.oxd-icon.bi-trash)').nth(0);
+       this.yesdeletebuttonmemberships=page.getByRole('button', {name: ' Yes, Delete '});
    }
 
    async clickonmyinfo() {
@@ -320,6 +363,76 @@ export class MyInfopage {
    }
    async clickonyesdeleteButtonimmigration() {
       await this.yesdeleteButtonimmigration.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonQualifications() {
+      await this.Qualifications.click();
+   }
+   async clickonaddbuttonQualifications() {
+      await this.addbuttonQualifications.click();
+   }
+   async entercompany(company: string) {
+      await this.company.fill(company);
+   }
+   async enterjobtitle(jobtitle: string) {
+      await this.jobtitle.fill(jobtitle);
+   }
+   async clickonsavebuttonQualifications() {
+      await this.savebuttonQualifications.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditbuttonQualifications() {
+      await this.editbuttonQualifications.click();
+   }
+   async entercommentQualifications(commentQualifications: string) {
+      await this.page.waitForTimeout(5000);
+      await this.commentQualifications.click();
+      await this.commentQualifications.fill(commentQualifications);
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonsavecommentbuttonQualifications() {
+      await this.savecommentbuttonQualifications.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickondeletebuttonQualifications() {
+      await this.deletebuttonQualifications.click();
+   }
+   async clickonyesdeletebuttonQualifications() {
+      await this.yesdeletebuttonQualifications.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonMemberships() {
+      await this.Memberships.click();
+   }
+   async clickonaddbuttonmemberships() {
+      await this.addbuttonmemberships.click();
+   }
+   async clickonmembership() {
+      await this.membership.click();
+   }
+   async clickonselectmembership() {
+      await this.selectmembership.click();
+   }
+   async clickonsavebuttonmemberships() {
+      await this.savebuttonmemberships.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async clickoneditbuttonmemberships() {
+      await this.editbuttonmemberships.click();
+      await this.page.waitForTimeout(5000);
+   }
+   async entersubcriptionamount(subscriptionamount: string) {
+      await this.subscriptionamount.fill(subscriptionamount);
+      await this.page.waitForTimeout(5000);
+   }
+   async clickonSaveButtonmemberships() {
+      await this.SaveButtonmemberships.click();
+   }
+   async clickondeletebuttonmemberships() {
+      await this.deletebuttonmemberships.click();
+   }
+   async clickonyesdeletebuttonmemberships() {
+      await this.yesdeletebuttonmemberships.click();
       await this.page.waitForTimeout(5000);
    }
 }
