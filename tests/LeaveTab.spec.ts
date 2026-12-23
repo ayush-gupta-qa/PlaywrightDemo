@@ -72,7 +72,7 @@ test('verify my leave',async({leavePage1})=>{
   await leavePage1.selectLeaveType();
   await leavePage1.selectsearchButton();
 });
-test.only('verify the configure tab',async({leavePage1})=>{
+test('verify the configure tab',async({leavePage1})=>{
   test.setTimeout(80000)
   await leavePage1.clickOnLeftTab();
   await leavePage1.clickOnConfireTab();
