@@ -19,6 +19,13 @@ export class Leavepage1{
     readonly assignButton:Locator
     readonly assignLeaveType:Locator;
     readonly myLeaveTab:Locator;
+    readonly configureTAb:Locator;
+    readonly leavePeriod:Locator;
+    readonly startMonth:Locator;
+    readonly selectMonth:Locator;
+    readonly startDate:Locator;
+    readonly selectDate:Locator;
+    readonly savebutton:Locator;
     constructor(page:Page){
         this.page=page;
         this.leaveTabLoc = page.getByRole('link', { name: 'Leave' });
@@ -39,6 +46,13 @@ export class Leavepage1{
         this.assignLeaveTab=page.locator("//a [text()='Assign Leave']");
         this.assignButton=page.locator("//button[normalize-space()='Assign']");
         this.myLeaveTab=page.locator("//a[text()='My Leave']");
+        this.configureTAb=page.locator("//span[contains(text(),'Configure')]");
+        this.leavePeriod =page.locator("//a[contains(text(),'Leave Period')]");
+        this.startMonth=page.locator("(//div[contains(text(),'-- Select --')])[1]");
+        this.selectMonth=page.locator("//span[contains(text(),'January')]");
+        this.startDate=page.locator("(//div[@class='oxd-select-text-input'])[2]");
+        this.selectDate=page.locator("//span[contains(text(),'05')]");
+        this.savebutton=page.locator("//button[@type='submit' and normalize-space(.)='Save']");
     }
     async clickOnLeftTab(){
         await this.leaveTabLoc.click();
@@ -84,5 +98,26 @@ export class Leavepage1{
     }
    async clickOnMyLeave(){
     await this.myLeaveTab.click();
+   }
+   async clickOnConfireTab(){
+    await this.configureTAb.click();
+   }
+   async clickOnLeavePeriod(){
+    await this.leavePeriod.click();
+   }
+   async clickOnStartMonth(){
+    await this.startMonth.click();
+   }
+   async selectAndClickMonth(){
+    await this.selectMonth.click();
+   }
+   async clickOnSelectDate(){
+    await this.startDate.click();
+   }
+   async selectOnStartDate(){
+    await this.selectDate.click();
+   } 
+   async clickOnSaveButton(){
+    await this.savebutton.click();
    }
 }
