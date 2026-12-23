@@ -240,5 +240,95 @@ test.describe.serial('My Info Module', () => {
             await myinfopage.clickonyesdeleteButtonimmigration();
         });
       });
-    
+
+    test('6.Verify Qualifications Update', async ({ leftPanelPage, myinfopage }) => {
+        
+        await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Qualifications section', async () => {
+            await myinfopage.clickonQualifications();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbuttonQualifications();
+        });
+
+        await test.step('Enter Company', async () => {
+            await myinfopage.entercompany('ABC Corp');
+        });
+
+        await test.step('Enter Job Title', async () => {
+            await myinfopage.enterjobtitle('Software Engineer');
+        });
+
+        await test.step('Save Qualification', async () => {
+            await myinfopage.clickonsavebuttonQualifications();
+        });
+
+        await test.step('Edit Qualification', async () => {
+            await myinfopage.clickoneditbuttonQualifications();
+        });
+
+        await test.step('Enter Comment', async () => {
+            await myinfopage.entercommentQualifications('This is a test comment for qualifications.');
+        });
+
+        await test.step('Save Comment', async () => {
+            await myinfopage.clickonsavecommentbuttonQualifications();
+        });
+
+        await test.step('Delete Qualification', async () => {
+            await myinfopage.clickondeletebuttonQualifications();
+            await myinfopage.clickonyesdeletebuttonQualifications();
+        });
     });
+    test('7.Verify Memberships Update', async ({ leftPanelPage, myinfopage }) => {
+            await test.step('Navigate to My Info module', async () => {
+            await leftPanelPage.clickOnMyinfo();
+        });
+
+        await test.step('Verify Personal Details page', async () => {
+            await myinfopage.validatemyinfoPageVisibility();
+        });
+
+        await test.step('Navigate to Memberships section', async () => {
+            await myinfopage.clickonMemberships();
+        });
+
+        await test.step('Click on Add Button', async () => {
+            await myinfopage.clickonaddbuttonmemberships();
+        });
+
+        await test.step('Select Membership', async () => {
+            await myinfopage.clickonmembership();
+            await myinfopage.clickonselectmembership();
+        });
+
+        await test.step('Save Membership', async () => {
+            await myinfopage.clickonsavebuttonmemberships();
+        });
+        
+        await test.step('Edit Membership', async () => {
+            await myinfopage.clickoneditbuttonmemberships();
+        });
+
+        await test.step('Enter Subcription Amount', async () => {
+            await myinfopage.entersubcriptionamount('10');
+        });
+
+        await test.step('Save Memberships', async () => {
+            await myinfopage.clickonSaveButtonmemberships();
+        });
+
+        await test.step('Delete Memberships', async () => {
+            await myinfopage.clickondeletebuttonmemberships();
+            await myinfopage.clickonyesdeletebuttonmemberships();
+        });
+    });
+});
