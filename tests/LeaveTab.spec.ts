@@ -2,6 +2,7 @@
 import { Leavepage1 } from '../Pages/Leavepage1';
 import {test} from '../Fixtures/customFixtures';
 import * as allure from 'allure-js-commons';
+import { asyncWrapProviders } from 'node:async_hooks';
 test.describe.serial('Leave tab work', () => {
       //let leavepage1:Leavepage1;
 //test.beforeEach(async ({ page }) => {
@@ -71,6 +72,15 @@ test('verify my leave',async({leavePage1})=>{
   await leavePage1.selectLeaveType();
   await leavePage1.selectsearchButton();
 });
-
-
+test.only('verify the configure tab',async({leavePage1})=>{
+  test.setTimeout(80000)
+  await leavePage1.clickOnLeftTab();
+  await leavePage1.clickOnConfireTab();
+  await leavePage1.clickOnLeavePeriod();
+  await leavePage1.clickOnStartMonth();
+  await leavePage1.selectAndClickMonth();
+  await leavePage1.clickOnSelectDate();
+  await leavePage1.selectOnStartDate();
+  await leavePage1.clickOnSaveButton();
+});
 });
