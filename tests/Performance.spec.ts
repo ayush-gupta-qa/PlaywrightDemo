@@ -51,18 +51,36 @@ test.describe.serial('Performance Module', () => {
         await test.step('Click on Save Button',async()=>{
             await pimFixture.clickOnsaveButton();
         });
-        await test.step('click on Report-to',async()=>{
+        
+        
+        await test.step('click on Employee list',async()=>{
+            await pimFixture.clickOnEmployeeListLoc();
+        });
+        await test.step('Enter Employee Name',async()=>{
+            await pimFixture.enteronEmployeename('Megha Lonare');
+        });
+         await test.step('Enter Employee Name',async()=>{
+            await pimFixture.clickOnsearchButton();
+        });
+        await test.step('Edit Employee',async()=>{
+             await pimFixture.clickOnEditButton();
+    });
+    await test.step('click on Report-to',async()=>{
             await pimFixture.clickOnReportTo();
         });
         await test.step('Assign Supervior',async()=>{
             await pimFixture.ClickAssignSupervisors();
         });
         await test.step('Supervisor Name',async()=>{
-            await pimFixture.fillSupervisorName('John Doe');
+            await pimFixture.fillSupervisorName('Ladarius Genisis Moore');
         });
         await test.step('Reporting Method',async()=>{
             await pimFixture.selectReportingMethodDirect();
         });
+        await test.step('Click on save',async()=>{
+            await pimFixture.clickOnSupervior();
+        });
+        
     });
         test('3 Manage Review',async({leftPanelPage,performancepage})=>{
                 await test.step('Navigate to Performance Module', async () => {
@@ -82,7 +100,7 @@ test.describe.serial('Performance Module', () => {
                 });
 
                    await test.step('click on supervisor reviews',async()=>{
-                    await performancepage.selectSupervisorReviewer('Ranga  Akunuri');
+                    await performancepage.selectSupervisorReviewer('Ladarius Genisis Moore');
                 })
 
                 await test.step('should set Review Period Start Date', async () => {
