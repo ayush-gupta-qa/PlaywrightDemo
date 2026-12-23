@@ -83,6 +83,4 @@ test.only('verify the configure tab',async({leavePage1})=>{
   await leavePage1.selectOnStartDate();
   await leavePage1.clickOnSaveButton();
 });
-
-
 });
