@@ -19,7 +19,7 @@ pipeline {
         }
         stage('Run test file') {
             steps {
-                bat 'npx playwright test amazon.spec.ts'
+                bat 'npx playwright test'
             }
         }
     }
