@@ -36,7 +36,8 @@ export class PIMFixturePage {
     this.employeeListLoc=page.locator("//a[text()='Employee List']");
     this.employeeName=page.locator("(//input[@placeholder='Type for hints...'])[1]");
     this.searchButton=page.locator("//button[text()=' Search ']");
-    this.EditButton=page.locator("(//button[@type='button'])[6]");
+    this.EditButton=page.locator('//button[contains(@class,"oxd-table-cell-action-space") and //i[contains(@class,"bi-pencil-fill")]][1]');
+    
     
   }
 
