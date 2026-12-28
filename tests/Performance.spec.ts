@@ -39,7 +39,7 @@ test.describe.serial('Performance Module', () => {
         await test.step('Navigate to PIM Module', async () => {
                     await leftPanelPage.clickOnPIM();
                 });
-        await test.step('Click on Add button', async () => {
+         await test.step('Click on Add button', async () => {
                       await pimFixture.clickaddButton();
                     });
         await test.step('Enter First Name',async()=>{
@@ -64,15 +64,15 @@ test.describe.serial('Performance Module', () => {
         });
         await test.step('Edit Employee',async()=>{
              await pimFixture.clickOnEditButton();
-    });
- await test.step('click on Report-to',async()=>{
+        });
+        await test.step('click on Report-to',async()=>{
             await pimFixture.clickOnReportTo();
         });
         await test.step('Assign Supervior',async()=>{
             await pimFixture.ClickAssignSupervisors();
         });
         await test.step('Supervisor Name',async()=>{
-            await pimFixture.fillSupervisorName('Ladarius Genisis Moore');
+            await pimFixture.fillSupervisorName('Probe  Job030737');
         });
         await test.step('Reporting Method',async()=>{
             await pimFixture.selectReportingMethodDirect();
@@ -100,11 +100,11 @@ test.describe.serial('Performance Module', () => {
                 });
 
                    await test.step('click on supervisor reviews',async()=>{
-                    await performancepage.selectSupervisorReviewer('Ladarius Genisis Moore');
+                    await performancepage.selectSupervisorReviewer('Probe  Job030737');
                 })
 
                 await test.step('should set Review Period Start Date', async () => {
-                 const targetDate = '2026-11-12';            // Navigate to your Performance Review page first...
+                 const targetDate = '2026-28-12';            // Navigate to your Performance Review page first...
                   await performancepage.enterReviewPeriodStartDate(targetDate);    // Watch the placeholder format in OrangeHRM: yyyy-dd-mm (e.g., 2026-11-12 for Dec 11, 2026)
   
                     // Verify the value was entered properly
@@ -124,5 +124,23 @@ test.describe.serial('Performance Module', () => {
                 await performancepage.clickSaveButton();
                 });
       });
+test('4 Manage Search',async({leftPanelPage,performancepage})=>{
+    await test.step('Navigate to Performance Module', async () => {
+        await leftPanelPage.clickOnPerformance();
+   });
+
+    await test.step('click on Manage Review',async()=>{
+        await performancepage.clickOnManageReview();
+    });
+    await test.step('Enter Mangage review Employee Nmae',async()=>{
+        await performancepage.ManageEmpolyeeName();
+    });
+    await test.step('click on delete',async()=>{
+        await performancepage.DeleteOnButton();
+    })
+
+
+});
+
       
 });

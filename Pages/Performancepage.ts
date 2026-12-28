@@ -19,6 +19,10 @@ export class Performancepage {
     readonly dueDateInput:Locator;
     readonly clickOnSaveButton:Locator;
 
+    readonly searchEmployee:Locator;
+    readonly deleteButton:Locator;
+    readonly yesDeleteButton:Locator;
+
 
     
 
@@ -39,7 +43,9 @@ export class Performancepage {
         this.reviewPeriodEndDateInput = page.locator('.oxd-input-group').filter({ hasText: 'Review Period End Date' }).locator('input'); // Bonus: Same pattern for End Date
         this.dueDateInput = page.locator("//label[text()='Due Date']//following::input[1]");
         this.clickOnSaveButton = page.locator("//button[text()=' Activate ']");
-    
+        this.searchEmployee=page.locator("//button[text()=' Search ']");
+        this.deleteButton = page.locator('button:has(i.bi-trash)').first();
+        this.yesDeleteButton = page.locator('//button[normalize-space(.)="Yes, Delete"]');
     
     }
         async clickOnConfigure(){
@@ -98,14 +104,21 @@ export class Performancepage {
     await this.reviewPeriodEndDateInput.press('Tab');
   }
   async enterDueDate(date: string) {
-  await this.dueDateInput.click();
-  await this.dueDateInput.fill(date);
-  await this.dueDateInput.press('Tab');
-}
+    await this.dueDateInput.click();
+    await this.dueDateInput.fill(date);
+    await this.dueDateInput.press('Tab');
+  }
   async clickSaveButton(){
     await this.clickOnSaveButton.click();
     await this.page.waitForLoadState('networkidle');
   }
   
-    
+  async SeacrchOnClick(){
+   await this.searchEmployee.click();
+   await this.page.waitForLoadState('networkidle');
+  } 
+  async DeleteOnButton(){
+      await this.deleteButton.click();
+      await this.yesDeleteButton.click();
+  }  
 }
