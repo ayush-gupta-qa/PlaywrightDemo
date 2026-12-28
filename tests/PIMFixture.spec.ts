@@ -39,8 +39,8 @@ test.describe.serial('PIM Module', () => {
         });
         await test.step('Edit Employee',async()=>{
              await pimFixture.clickOnEditButton();
-    });
-    await test.step('click on Report-to',async()=>{
+        });
+        await test.step('click on Report-to',async()=>{
             await pimFixture.clickOnReportTo();
         });
         await test.step('Assign Supervior',async()=>{

@@ -18,6 +18,7 @@ export class PIMFixturePage {
   readonly employeeName: Locator;
   readonly searchButton: Locator;
   readonly EditButton:Locator;
+  readonly supervisorInput: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -36,7 +37,8 @@ export class PIMFixturePage {
     this.employeeListLoc=page.locator("//a[text()='Employee List']");
     this.employeeName=page.locator("(//input[@placeholder='Type for hints...'])[1]");
     this.searchButton=page.locator("//button[text()=' Search ']");
-    this.EditButton=page.locator('//button[contains(@class,"oxd-table-cell-action-space") and //i[contains(@class,"bi-pencil-fill")]][1]');
+    this.EditButton = page.locator('button:has(i.bi-pencil-fill)').first();
+    this.supervisorInput = page.locator('//label[text()="Name"]/following::input[1]');
     
     
   }
@@ -82,10 +84,11 @@ export class PIMFixturePage {
      await this.searchButton.click();
      await this.page.waitForTimeout(5000);
     }
-  async clickOnEditButton(){
-     await this.EditButton.click();
-     await this.page.waitForLoadState('load');
-    }
+  async clickOnEditButton() {
+    await this.waitForLoader();
+    await this.EditButton.click();
+    await this.page.waitForLoadState('load');
+}
    async clickOnReportTo() {
     await expect(this.clickreportto).toBeVisible({ timeout: 15000 });
     await this.clickreportto.click();
@@ -99,13 +102,11 @@ export class PIMFixturePage {
   }
 
   async fillSupervisorName(name: string) {
-    await expect(this.nameInput).toBeVisible({ timeout: 15000 });
-    await this.nameInput.fill(name);
-    await this.waitForLoader();
-    const suggestion = this.page.locator('.oxd-autocomplete-option').filter({ hasText: name }).first();
-    await expect(suggestion).toBeVisible({ timeout: 15000 });
-    await suggestion.click();
-
+    const firstName = name.split(' ')[0];
+    await this.supervisorInput.fill('');
+    await this.supervisorInput.pressSequentially(firstName, { delay: 100 });
+    await this.page.locator('.oxd-autocomplete-option', { hasText: 'Searching....' }).waitFor({ state: 'hidden' }).catch(() => {});
+    await this.page.locator('.oxd-autocomplete-option').filter({ hasText: firstName }).first().click();
 }
 
   async selectReportingMethodDirect() {
