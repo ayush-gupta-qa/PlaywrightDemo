@@ -10,7 +10,7 @@ import { Performancepage } from '../Pages/Performancepage';
 import { MyInfopage } from '../Pages/MyInfopage';
 import { PIMFixturePage } from '../Pages/PIMFixturepage';
 import { Directorypage } from '../Pages/Directorypage';
-
+import { Buzzpage } from '../Pages/Buzzpage';
 
 type MyFixtures = {
   leftPanelPage: Leftpanelpage;
@@ -25,6 +25,7 @@ type MyFixtures = {
   performancepage: Performancepage;
   pimFixture: PIMFixturePage;
   directory: Directorypage;
+  buzz: Buzzpage;
 };
 
 export const test = baseTest.extend<MyFixtures>({
@@ -75,6 +76,9 @@ export const test = baseTest.extend<MyFixtures>({
   },
   directory:async({page},use)=>{
     await use(new Directorypage(page));
+  },
+  buzz:async({page},use)=>{
+    await use(new Buzzpage(page));
   },
 });
 
